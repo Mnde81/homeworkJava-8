@@ -7,10 +7,12 @@ class Student {
     private String name;
     private int grade;
 
+
     public Student(String name, int grade) {
         this.name = name;
         this.grade = grade;
     }
+
 
     public String getName() {
         return name;
@@ -36,15 +38,12 @@ public class Main {
                 new Student("Tomas", 88)
         };
 
-        Arrays.sort(students,
-                (s1, s2) -> s1.getName().compareTo(s2.getName())
+        Arrays.sort(students,( s1, s2) -> s1.getName().compareTo(s2.getName())
         );
 
         System.out.println("By name: " + Arrays.toString(students));
 
-        Arrays.sort(students,
-                (s1, s2) -> Integer.compare(s2.getGrade(), s1.getGrade())
-        );
+        Arrays.sort(students, (s1, s2) -> Integer.compare(s2.getGrade(), s1.getGrade()));
 
         System.out.println("By grade: " + Arrays.toString(students));
     }
