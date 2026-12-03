@@ -1,17 +1,51 @@
 package lt.vcd;
 
-//TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
-// click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
-public class Main {
-    static void main() {
-        //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-        // to see how IntelliJ IDEA suggests fixing it.
-        IO.println(String.format("Hello and welcome!"));
 
-        for (int i = 1; i <= 5; i++) {
-            //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-            // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-            IO.println("i = " + i);
-        }
+import java.util.Arrays;
+
+class Student {
+    private String name;
+    private int grade;
+
+    public Student(String name, int grade) {
+        this.name = name;
+        this.grade = grade;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getGrade() {
+        return grade;
+    }
+
+    @Override
+    public String toString() {
+        return name + " (" + grade + ")";
+    }
+}
+
+public class Main {
+    public static void main(String[] args) {
+
+        Student[] students = {
+                new Student("Marta", 82),
+                new Student("Jonas", 95),
+                new Student("Ieva", 71),
+                new Student("Tomas", 88)
+        };
+
+        Arrays.sort(students,
+                (s1, s2) -> s1.getName().compareTo(s2.getName())
+        );
+
+        System.out.println("By name: " + Arrays.toString(students));
+
+        Arrays.sort(students,
+                (s1, s2) -> Integer.compare(s2.getGrade(), s1.getGrade())
+        );
+
+        System.out.println("By grade: " + Arrays.toString(students));
     }
 }
